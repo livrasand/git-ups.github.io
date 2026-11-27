@@ -81,6 +81,18 @@ Git UPS supports direct Git remotes for resilient fetch, pull and push operation
 
 ## Getting started
 
+### Quick install (macOS and Linux)
+
+```sh
+curl -L https://git-ups.livrasand.com/install.sh | sh
+```
+
+### Quick install (Windows)
+
+```powershell
+pwsh -Command "iwr https://git-ups.livrasand.com/install.ps1 -useb | iex"
+```
+
 ### With Homebrew (macOS)
 
 ```sh
