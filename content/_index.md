@@ -70,6 +70,18 @@ Git UPS supports direct Git remotes for resilient fetch, pull and push operation
 
 ## Getting started
 
+### With Homebrew (macOS)
+
+```sh
+brew tap livrasand/tap
+brew install git-ups
+git gost version
+```
+
+Both `git gost` and `git ups` run the same command.
+
+### From source
+
 ```sh
 git clone https://github.com/livrasand/git-ups.git
 cd git-ups
