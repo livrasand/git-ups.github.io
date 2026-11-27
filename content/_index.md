@@ -24,12 +24,12 @@ A dropped connection, temporary server outage or network timeout shouldn't mean 
 - **Automatic retries** — Temporary network failures shouldn't require manual intervention. Git UPS retries recoverable errors using exponential backoff.
 - **Resumable cloning** — Download repository bundles using HTTP Range requests, verify their SHA-256 checksums and resume interrupted downloads instead of starting from scratch.
 - **Full job control** — Inspect progress, pause or resume jobs, cancel unwanted transfers, and run commands in the foreground when needed.
-- **Your existing Git workflow** — Use familiar commands through `git gost` without learning an entirely new workflow.
+- **Your existing Git workflow** — Use familiar commands through `git ups` without learning an entirely new workflow.
 - **Cross-platform** — Designed for Linux, macOS and Windows.
 
 ## How it works
 
-1. **Submit:** Run a Git network command using `git gost`.
+1. **Submit:** Run a Git network command using `git ups`.
 2. **Queue:** The operation is registered in a persistent local SQLite database.
 3. **Execute:** A background worker performs the operation.
 4. **Recover:** Transient network failures trigger automatic retries.
@@ -40,18 +40,29 @@ Your jobs and their state are managed locally, under `~/.gitgost/`.
 ## Familiar commands. More resilient transfers.
 
 ```sh
-git gost clone https://github.com/torvalds/linux.git
-git gost fetch
-git gost pull
-git gost push
-git gost jobs
-git gost watch 42
-git gost pause 42
-git gost resume 42
-git gost cancel 42
+git ups clone https://github.com/torvalds/linux.git
+git ups fetch
+git ups pull
+git ups push
+git ups jobs
+git ups watch 42
+git ups pause 42
+git ups resume 42
+git ups cancel 42
+git ups install
+git ups version
+```
+
+Use `git ups` for every command below.
+
+```sh
+git ups clone https://github.com/torvalds/linux.git
+git ups watch 42
 ```
 
 Use `--foreground` when you prefer to follow an operation directly in your terminal.
+
+Commands that Git UPS does not handle, such as `git ups status` or `git ups log`, are passed through to Git unchanged.
 
 ## Built around your infrastructure
 
@@ -75,10 +86,10 @@ Git UPS supports direct Git remotes for resilient fetch, pull and push operation
 ```sh
 brew tap livrasand/tap
 brew install git-ups
-git gost version
+git ups version
 ```
 
-Both `git gost` and `git ups` run the same command.
+`git ups` is the command to use after installing.
 
 ### From source
 
@@ -87,7 +98,7 @@ git clone https://github.com/livrasand/git-ups.git
 cd git-ups
 go build -o git-ups ./cmd
 ./git-ups install
-git gost version
+git ups version
 ```
 
 ## Open source. Built for developers.
